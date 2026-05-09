@@ -6,10 +6,10 @@ const Hero = () => {
   const { scrollY } = useScroll();
   const y1 = useTransform(scrollY, [0, 500], [0, 200]);
   const opacity = useTransform(scrollY, [0, 300], [1, 0]);
-  const scale = useTransform(scrollY, [0, 300], [1, 1.1]);
+  const scale = useTransform(scrollY, [0, 300], [1, 0.9]);
 
   return (
-    <section className="relative h-screen w-full flex flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-zenpop-bg to-[#080c17]">
+    <section className="relative h-screen w-full flex flex-col items-center justify-between overflow-hidden bg-gradient-to-b from-zenpop-bg to-[#080c17] pt-20 pb-10">
       {/* Background Animated Elements */}
       <motion.div
         className="absolute w-[500px] h-[500px] rounded-full bg-zenpop-primary/20 blur-[100px] top-1/4 -left-1/4"
@@ -28,27 +28,34 @@ const Hero = () => {
         transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
       />
 
+      {/* Top Text */}
       <motion.div
-        className="z-10 text-center px-4"
+        className="z-10 text-center px-4 w-full mt-12"
         style={{ y: y1, opacity, scale }}
       >
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
+          initial={{ opacity: 0, y: -50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
         >
-          <h1 className="text-6xl md:text-8xl lg:text-9xl tracking-tighter mb-4 text-transparent bg-clip-text bg-gradient-to-r from-zenpop-primary via-zenpop-secondary to-zenpop-accent">
-            ZenPop
+          <h1 className="text-6xl md:text-8xl lg:text-[10rem] font-display font-black tracking-tighter mb-4 text-transparent bg-clip-text bg-gradient-to-b from-white to-gray-500 opacity-20 uppercase">
+            Énergie
           </h1>
         </motion.div>
+      </motion.div>
 
+      {/* Bottom Text & CTA */}
+      <motion.div
+        className="z-10 text-center px-4 mb-12 flex flex-col items-center"
+        style={{ opacity }}
+      >
         <motion.p
-          className="text-xl md:text-3xl font-light text-gray-300 max-w-2xl mx-auto mb-8"
+          className="text-xl md:text-2xl font-light text-gray-300 max-w-2xl mx-auto mb-8 bg-zenpop-bg/50 backdrop-blur-sm p-4 rounded-2xl"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.6 }}
         >
-          Le kombucha nouvelle génération. Énergisant. Naturel. <span className="font-semibold text-white">Éveillez vos sens.</span>
+          Le kombucha nouvelle génération. <span className="font-semibold text-white">Éveillez vos sens.</span>
         </motion.p>
 
         <motion.div
@@ -60,16 +67,6 @@ const Hero = () => {
             Découvrir l'expérience
           </button>
         </motion.div>
-      </motion.div>
-
-      {/* Floating 3D-like can representation (CSS mock) */}
-      <motion.div
-        className="absolute inset-0 flex items-center justify-center pointer-events-none z-0 opacity-20 md:opacity-30 mix-blend-screen"
-        initial={{ y: 100, opacity: 0 }}
-        animate={{ y: 0, opacity: 0.3 }}
-        transition={{ duration: 1.5, ease: "easeOut" }}
-      >
-         <div className="w-64 h-96 rounded-[3rem] bg-gradient-to-tr from-zenpop-primary to-zenpop-accent shadow-[inset_0_0_50px_rgba(255,255,255,0.5)] transform rotate-12 blur-sm" />
       </motion.div>
 
       <motion.div
